@@ -1,0 +1,28 @@
+// COPIAR A LA RAIZ DEL APP como `instrumentation-client.ts` (Next.js 15.3+ /16).
+// Reemplaza al viejo `sentry.client.config.ts`. Corre en el NAVEGADOR.
+//
+// El scrubbing vive en el kit (scrubSentryEvent, testeado). Este archivo solo
+// DELEGA en una linea: si lo editas, no reimplementes la redaccion aqui.
+
+import * as Sentry from '@sentry/nextjs';
+import { scrubSentryEvent } from '@cristian/observability-kit/sentry';
+
+const dsn = process.env.NEXT_PUBLIC_SENTRY_DSN;
+
+// No-op si no hay DSN: Sentry.init con dsn vacio no envia nada.
+Sentry.init({
+  dsn,
+  // NUNCA mandes PII por defecto (IP, cookies, headers).
+  sendDefaultPii: false,
+  // Ajusta segun volumen/plan. 0.1 = 10% de transacciones de performance.
+  tracesSampleRate: 0.1,
+  // Redaccion antes de enviar (errores y transacciones).
+  beforeSend: (event) => scrubSentryEvent(event),
+  beforeSendTransaction: (event) => scrubSentryEvent(event),
+  // Session Replay: OFF por defecto (privacidad). Enciendelo conscientemente.
+  replaysSessionSampleRate: 0,
+  replaysOnErrorSampleRate: 0,
+});
+
+// Requerido en Next.js 15.3+ para instrumentar las navegaciones del App Router.
+export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;

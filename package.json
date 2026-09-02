@@ -1,0 +1,41 @@
+{
+  "name": "@cristian/observability-kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "description": "Kit reutilizable de observabilidad (Sentry + PostHog + analitica de llamadas Claude) para apps Next.js/Node. No-op seguro sin env keys, scrubbing de PII por defecto, nucleo puro testeable offline, y loop de feedback hacia claude-evals.",
+  "engines": {
+    "node": ">=18"
+  },
+  "exports": {
+    ".": "./src/index.mjs",
+    "./config": "./src/config.mjs",
+    "./scrub": "./src/scrub.mjs",
+    "./sentry": "./src/sentry/scrubEvent.mjs",
+    "./sentry/capture": "./src/sentry/capture.mjs",
+    "./posthog/client": "./src/posthog/client.mjs",
+    "./posthog/server": "./src/posthog/server.mjs",
+    "./posthog/capture": "./src/posthog/capture.mjs",
+    "./llm/cost": "./src/llm/cost.mjs",
+    "./llm/event": "./src/llm/event.mjs",
+    "./llm/trackClaude": "./src/llm/trackClaude.mjs",
+    "./llm/trackClaudeStream": "./src/llm/trackClaudeStream.mjs",
+    "./llm/flagRecord": "./src/llm/flagRecord.mjs"
+  },
+  "scripts": {
+    "test": "node --test src/config.test.mjs src/internal/safe.test.mjs src/scrub.test.mjs src/security-regression.test.mjs src/sentry/scrubEvent.test.mjs src/posthog/capture.test.mjs src/llm/cost.test.mjs src/llm/event.test.mjs src/llm/trackClaude.test.mjs src/llm/trackClaudeStream.test.mjs src/llm/flagRecord.test.mjs"
+  },
+  "peerDependencies": {
+    "@sentry/nextjs": ">=8",
+    "posthog-js": ">=1",
+    "posthog-node": ">=4",
+    "@anthropic-ai/sdk": ">=0.30"
+  },
+  "peerDependenciesMeta": {
+    "@sentry/nextjs": { "optional": true },
+    "posthog-js": { "optional": true },
+    "posthog-node": { "optional": true },
+    "@anthropic-ai/sdk": { "optional": true }
+  }
+}

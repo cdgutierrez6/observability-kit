@@ -1,0 +1,10 @@
+# Line endings normalizados a LF en el repo (el CI corre en ubuntu; evita ruido
+# CRLF<->LF entre Windows y Linux). Los .mjs, YAML y templates deben ser LF.
+* text=auto eol=lf
+*.mjs text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+*.template text eol=lf

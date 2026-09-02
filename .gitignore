@@ -1,0 +1,23 @@
+# Node
+node_modules/
+npm-debug.log*
+
+# Secretos y configuracion local: NUNCA se versionan.
+.env
+.env.*
+!.env.example
+
+# Sink del loop de feedback (OBS_FLAGGED_DIR por defecto). Contiene payloads YA
+# scrubbeados pero de todos modos sensibles (prompts/outputs de produccion).
+.observability-flagged/
+flagged.jsonl
+**/flagged.jsonl
+*.flagged.jsonl
+
+# Cobertura
+coverage/
+
+# Ruido de OS
+Thumbs.db
+Desktop.ini
+.DS_Store

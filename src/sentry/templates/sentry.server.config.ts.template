@@ -1,0 +1,17 @@
+// COPIAR A LA RAIZ DEL APP como `sentry.server.config.ts` (runtime Node).
+// Cargado por instrumentation.ts cuando NEXT_RUNTIME === 'nodejs'.
+//
+// Los errores del SDK de Anthropic pueden hacer eco del body de la request
+// (prompt, a veces headers/api key) -> beforeSend -> scrubSentryEvent es
+// OBLIGATORIO aqui, no opcional.
+
+import * as Sentry from '@sentry/nextjs';
+import { scrubSentryEvent } from '@cristian/observability-kit/sentry';
+
+Sentry.init({
+  dsn: process.env.SENTRY_DSN,
+  sendDefaultPii: false,
+  tracesSampleRate: 0.1,
+  beforeSend: (event) => scrubSentryEvent(event),
+  beforeSendTransaction: (event) => scrubSentryEvent(event),
+});

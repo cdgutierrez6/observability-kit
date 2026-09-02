@@ -1,0 +1,15 @@
+// COPIAR A LA RAIZ DEL APP como `sentry.edge.config.ts` (runtime Edge).
+// OPCIONAL: solo si usas middleware o route handlers con `runtime = 'edge'`.
+// Si no despliegas nada en edge, puedes omitir este archivo y el import edge
+// en instrumentation.ts.
+
+import * as Sentry from '@sentry/nextjs';
+import { scrubSentryEvent } from '@cristian/observability-kit/sentry';
+
+Sentry.init({
+  dsn: process.env.SENTRY_DSN || process.env.NEXT_PUBLIC_SENTRY_DSN,
+  sendDefaultPii: false,
+  tracesSampleRate: 0.1,
+  beforeSend: (event) => scrubSentryEvent(event),
+  beforeSendTransaction: (event) => scrubSentryEvent(event),
+});

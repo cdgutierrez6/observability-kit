@@ -1,0 +1,18 @@
+// COPIAR A LA RAIZ DEL APP como `instrumentation.ts` (Next.js 15/16 App Router).
+// Next.js llama register() una vez por runtime. Aqui cargamos la config de
+// Sentry segun el runtime y exponemos onRequestError para capturar errores de
+// React Server Components / route handlers.
+
+import * as Sentry from '@sentry/nextjs';
+
+export async function register() {
+  if (process.env.NEXT_RUNTIME === 'nodejs') {
+    await import('./sentry.server.config');
+  }
+  if (process.env.NEXT_RUNTIME === 'edge') {
+    await import('./sentry.edge.config');
+  }
+}
+
+// Requerido en Next.js 15+ para capturar errores del servidor (RSC/handlers).
+export const onRequestError = Sentry.captureRequestError;
