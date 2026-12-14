@@ -203,3 +203,16 @@ npm test
 ```
 
 Corre `node --test` sobre los `*.test.mjs` (nucleo puro + adaptadores con clientes MOCK). Sin red, sin secretos, sin instalar los peers. Es el mismo gate que corre CI.
+
+---
+
+## English Summary
+
+Zero-dependency, offline-tested observability kit for **Next.js / Node.js** apps using **Sentry** (PII-scrubbed errors), **PostHog** (consent-aware analytics + Claude API token/cost/latency tracking), and a feedback loop into `claude-evals`. Safe no-op when keys are unset.
+
+---
+
+## Support & License
+
+- **GitHub Sponsors:** [Sponsor `@cdgutierrez6`](https://github.com/sponsors/cdgutierrez6)
+- **License:** MIT — see [LICENSE](LICENSE).
